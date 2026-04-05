@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Tiến Hùng | Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CSS: Định dạng giao diện */
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            padding: 20px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: -webkit-linear-gradient(left, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            min-height: 35px;
+        }
+
+        /* Container cho phần giới thiệu */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-list li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .info-list i {
+            color: var(--primary-color);
+            width: 30px;
+        }
+
+        .bio {
+            flex: 1;
+            min-width: 300px;
+            color: #cbd5e1;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .hobby-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            border-top: 4px solid var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .hobby-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .hobby-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .hobby-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #0b1120;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .typing-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="anh/01.jpg" alt="Avatar" class="avatar">
+        <h1>Nguyễn Tiến Hùng</h1>
+        <div class="typing-text" id="typewriter"></div>
+        <a href="#about" style="margin-top: 30px; color: var(--primary-color); font-size: 2rem; text-decoration: none;">
+            <i class="fas fa-chevron-down fa-bounce"></i>
+        </a>
+    </header>
+
+    <section id="about" class="container">
+        <h2 class="section-title">Giới Thiệu Bản Thân</h2>
+        <div class="about-content">
+            <ul class="info-list">
+                <li><i class="fas fa-user"></i> <strong>Họ và tên:</strong> Nguyễn Tiến Hùng</li>
+                <li><i class="fas fa-id-card"></i> <strong>Mã sinh viên:</strong> PK04709</li>
+                <li><i class="fas fa-laptop-code"></i> <strong>Chuyên ngành:</strong> Ứng Dụng Phần Mềm - CNTT</li>
+                <li><i class="fas fa-school"></i> <strong>Trường:</strong> FPT Polytechnic</li>
+            </ul>
+            <div class="bio">
+                <h3>Xin chào! 👋</h3>
+                <br>
+                <p>Mình là Hùng, một cựu game thủ nay đã chuyển hướng sang đam mê những dòng code. Thay vì chỉ cày cuốc
+                    trong thế giới ảo, mình chọn cách học để tự tay xây dựng nên những phần mềm và website tiện ích.</p>
+                <br>
+                <p>Hiện tại mình đang tập trung nghiên cứu sâu về lập trình ứng dụng và luôn sẵn sàng học hỏi các công
+                    nghệ mới để hoàn thiện kỹ năng của một Developer tương lai.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Sở Thích & Đam Mê</h2>
+        <div class="hobbies-grid">
+
+            <div class="hobby-card">
+                <i class="fas fa-tools"></i>
+                <h3>Vọc Vạch Phần Cứng</h3>
+                <p>Thích tháo lắp, tối ưu hiệu năng máy tính và sửa chữa điện thoại. Thú vui là tự tay thay keo tản
+                    nhiệt hay "hồi sinh" những chiếc flagship cũ như dòng Samsung S9 Plus.</p>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fas fa-code"></i>
+                <h3>Phát Triển Web</h3>
+                <p>Đam mê thiết kế và xây dựng website. Đang ấp ủ và phát triển dự án cá nhân mang tên BMT Digital Hub
+                    để thực hành những kiến thức UI/UX và logic đã học.</p>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Trải Nghiệm Công Nghệ</h3>
+                <p>Luôn cập nhật những xu hướng công nghệ mới, đặc biệt thích vọc vạch các bản Custom ROM Android để
+                    mang lại sức sống mới cho các thiết bị cũ.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Nguyễn Tiến Hùng. Made with <i class="fas fa-heart" style="color: red;"></i> and Code.</p>
+    </footer>
+
+    <script>
+        const textArray = [
+            "Sinh viên chuyên ngành Ứng dụng phần mềm", 
+            "Đam mê công nghệ & phần cứng", 
+            "Chào mừng đến với không gian số của mình!"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typeWriterElement = document.getElementById("typewriter");
+
+        function type() {
+            const currentText = textArray[textIndex];
+            
+            if (isDeleting) {
+                typeWriterElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typeWriterElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000; // Dừng lại 2 giây khi gõ xong
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length;
+                typeSpeed = 500; // Dừng lại 0.5s trước khi gõ câu mới
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Bắt đầu hiệu ứng sau 1 giây
+        setTimeout(type, 1000);
+    </script>
+</body>
+
+</html>
