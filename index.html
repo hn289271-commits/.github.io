@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio cá nhân của Nguyễn Tiến Hùng - Sinh viên Ứng Dụng Phần Mềm tại FPT Polytechnic.">
     <title>Nguyễn Tiến Hùng | Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <style>
         /* CSS: Định dạng giao diện */
         :root {
@@ -14,6 +15,7 @@
             --bg-color: #0f172a;
             --text-color: #f8fafc;
             --card-bg: #1e293b;
+            --nav-height: 72px;
         }
 
         * {
@@ -23,10 +25,133 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: -webkit-linear-gradient(left, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 0.98rem;
+            color: var(--text-color);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #04121f;
+            font-weight: 600;
+            font-size: 0.92rem;
+            white-space: nowrap;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--text-color);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
         }
 
         /* Header / Hero Section */
@@ -76,6 +201,7 @@
             max-width: 1000px;
             margin: 0 auto;
             padding: 80px 20px;
+            scroll-margin-top: var(--nav-height);
         }
 
         .section-title {
@@ -171,12 +297,90 @@
             font-size: 0.95rem;
         }
 
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card-head {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #04121f;
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .project-status {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--primary-color);
+        }
+
         /* Footer */
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 30px 20px;
             background: #0b1120;
             color: #64748b;
+        }
+
+        .footer-socials {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            color: #94a3b8;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary-color);
         }
 
         /* Responsive */
@@ -188,14 +392,72 @@
             .typing-text {
                 font-size: 1.2rem;
             }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--nav-height);
+                right: 0;
+                width: min(280px, 75vw);
+                height: calc(100vh - var(--nav-height));
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 20px 30px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .nav-menu li {
+                width: 100%;
+                border-bottom: 1px solid #334155;
+            }
+
+            .nav-menu .nav-link {
+                display: block;
+                padding: 16px 0;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Tiến Hùng</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+                <li><a href="#hobbies" class="nav-link">Sở thích</a></li>
+                <li><a href="#projects" class="nav-link">Dự án</a></li>
+            </ul>
+
+            <a href="#projects" class="nav-cta">Xem dự án</a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
     <header>
-        <img src="anh/01.jpg" alt="Avatar" class="avatar">
+        <img src="anh/01.jpg" alt="Ảnh đại diện của Nguyễn Tiến Hùng" class="avatar">
         <h1>Nguyễn Tiến Hùng</h1>
         <div class="typing-text" id="typewriter"></div>
         <a href="#about" style="margin-top: 30px; color: var(--primary-color); font-size: 2rem; text-decoration: none;">
@@ -224,7 +486,7 @@
         </div>
     </section>
 
-    <section class="container">
+    <section id="hobbies" class="container">
         <h2 class="section-title">Sở Thích & Đam Mê</h2>
         <div class="hobbies-grid">
 
@@ -252,14 +514,33 @@
         </div>
     </section>
 
+    <section id="projects" class="container">
+        <h2 class="section-title">Dự Án Của Tôi</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-card-head">
+                    <div class="project-icon"><i class="fas fa-globe"></i></div>
+                    <h3>BMT Digital Hub</h3>
+                </div>
+                <p>Dự án cá nhân đang được ấp ủ và phát triển, là nơi mình thực hành các kiến thức về UI/UX và
+                    logic lập trình đã học được trong quá trình học tại FPT Polytechnic.</p>
+                <span class="project-status">Đang phát triển</span>
+            </div>
+        </div>
+    </section>
+
     <footer>
+        <div class="footer-socials">
+            <a href="https://github.com/hn289271-commits" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
         <p>&copy; 2026 Nguyễn Tiến Hùng. Made with <i class="fas fa-heart" style="color: red;"></i> and Code.</p>
     </footer>
 
     <script>
+        // Typing effect
         const textArray = [
-            "Sinh viên chuyên ngành Ứng dụng phần mềm", 
-            "Đam mê công nghệ & phần cứng", 
+            "Sinh viên chuyên ngành Ứng dụng phần mềm",
+            "Đam mê công nghệ & phần cứng",
             "Chào mừng đến với không gian số của mình!"
         ];
         let textIndex = 0;
@@ -269,7 +550,7 @@
 
         function type() {
             const currentText = textArray[textIndex];
-            
+
             if (isDeleting) {
                 typeWriterElement.textContent = currentText.substring(0, charIndex - 1);
                 charIndex--;
@@ -294,6 +575,49 @@
 
         // Bắt đầu hiệu ứng sau 1 giây
         setTimeout(type, 1000);
+
+        // Navbar: đổi nền khi cuộn + menu mobile
+        const navbar = document.getElementById("navbar");
+        const navToggle = document.getElementById("navToggle");
+        const navMenu = document.getElementById("navMenu");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 20);
+        });
+
+        navToggle.addEventListener("click", () => {
+            const isOpen = navMenu.classList.toggle("active");
+            navToggle.classList.toggle("active", isOpen);
+            navToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("active");
+                navToggle.classList.remove("active");
+                navToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Highlight menu theo section đang xem
+        const sections = document.querySelectorAll("section[id]");
+        const highlightObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach((link) => {
+                            link.classList.toggle(
+                                "active",
+                                link.getAttribute("href") === `#${entry.target.id}`
+                            );
+                        });
+                    }
+                });
+            },
+            { rootMargin: "-50% 0px -50% 0px" }
+        );
+        sections.forEach((section) => highlightObserver.observe(section));
     </script>
 </body>
 
